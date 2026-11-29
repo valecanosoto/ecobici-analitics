@@ -23,17 +23,21 @@ public class FiltroFecha extends Filtro implements Columnas, Validadores {
      * @param fechaHasta Fecha hasta.
      */
     public FiltroFecha(String columna, String fechaDesde, String fechaHasta) {
-        columna = columna.strip();
-        // Validar que la columna sea una de las columnas de fecha del modelo Viaje
-        if (!columna.equalsIgnoreCase(colFechaRetiro) && !columna.equalsIgnoreCase(colFechaArribo)) {
+        String columnaValida;
+        if (columna.strip().equalsIgnoreCase(colFechaRetiro)) {
+            columnaValida = colFechaRetiro;
+        } else if (columna.strip().equalsIgnoreCase(colFechaArribo)) {
+            columnaValida = colFechaArribo;
+        } else {
             throw new IllegalArgumentException(
                     "Columna no puede ser diferente a " + colFechaRetiro + " o " + colFechaArribo);
         }
-        super(columna);
+        super(columnaValida);
+
         // Validar que las fechas sean válidas y que fechaDesde sea menor o igual a
         // fechaHasta
-        LocalDate fechaDesdeValida = getFechaValida(fechaDesde);
-        LocalDate fechaHastaValida = getFechaValida(fechaHasta);
+        LocalDate fechaDesdeValida = validarFecha(fechaDesde);
+        LocalDate fechaHastaValida = validarFecha(fechaHasta);
         if (fechaDesdeValida.compareTo(fechaHastaValida) > 0) {
             throw new IllegalArgumentException("Fecha desde no puede ser mayor a fecha hasta");
         }
@@ -52,20 +56,12 @@ public class FiltroFecha extends Filtro implements Columnas, Validadores {
         // Verificar si la columna es colFechaRetiro o colFechaArribo
         if (this.columna.equalsIgnoreCase(colFechaRetiro)) {
             // Comparar la fecha de retiro del viaje con las fechas del filtro
-            if (viaje.getFechaRetiro().compareTo(fechaDesde) >= 0
-                    && viaje.getFechaRetiro().compareTo(fechaHasta) <= 0) {
-                return true;
-            } else {
-                return false;
-            }
+            return viaje.getFechaRetiro().compareTo(fechaDesde) >= 0
+                    && viaje.getFechaRetiro().compareTo(fechaHasta) <= 0;
         } else {
             // Comparar la fecha de arribo del viaje con las fechas del filtro
-            if (viaje.getFechaArribo().compareTo(fechaDesde) >= 0
-                    && viaje.getFechaArribo().compareTo(fechaHasta) <= 0) {
-                return true;
-            } else {
-                return false;
-            }
+            return viaje.getFechaArribo().compareTo(fechaDesde) >= 0
+                    && viaje.getFechaArribo().compareTo(fechaHasta) <= 0;
         }
     }
 
