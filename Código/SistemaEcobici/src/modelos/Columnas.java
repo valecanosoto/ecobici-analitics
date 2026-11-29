@@ -1,5 +1,8 @@
 package modelos;
 
+/**
+ * Interfaz que contiene los nombres de las columnas de la base de datos.
+ */
 public interface Columnas {
 
     public static final String colGenero = "Genero_Usuario";
