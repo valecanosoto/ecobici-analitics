@@ -1,31 +1,47 @@
 package modelos;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 import utilidades.Validadores;
 
+/**
+ * Clase que representa un viaje en el sistema.
+ */
 public class Viaje implements Validadores {
     private String genero;
     private int edad;
     private int bici;
-    private int estacionRetiro;
+    private String estacionRetiro;
     private LocalDate fechaRetiro;
-    private String horaRetiro;
-    private int estacionArribo;
+    private LocalTime horaRetiro;
+    private String estacionArribo;
     private LocalDate fechaArribo;
-    private String horaArribo;
+    private LocalTime horaArribo;
 
-    public Viaje(String genero, int edad, int bici, int estacionRetiro, String fechaRetiro, String horaRetiro,
-            int estacionArribo, String fechaArribo, String horaArribo) {
-        this.genero = getGeneroValido(genero);
-        this.edad = edad;
-        this.bici = bici;
+    /**
+     * Constructor de la clase Viaje.
+     * @param genero El género del usuario.
+     * @param edad La edad del usuario.
+     * @param bici El número de la bicicleta utilizada.
+     * @param estacionRetiro La estación de retiro.
+     * @param fechaRetiro La fecha de retiro.
+     * @param horaRetiro La hora de retiro.
+     * @param estacionArribo La estación de arribo.
+     * @param fechaArribo La fecha de arribo.
+     * @param horaArribo La hora de arribo.
+     */
+    public Viaje(String genero, int edad, int bici, String estacionRetiro, String fechaRetiro, String horaRetiro,
+            String estacionArribo, String fechaArribo, String horaArribo) {
+        this.genero         = genero.strip().toUpperCase();
+        this.edad           = validarEdad(edad);
+        this.bici           = bici;
         this.estacionRetiro = estacionRetiro;
-        this.fechaRetiro = getFechaValida(fechaRetiro);
-        this.horaRetiro = horaRetiro;
+        this.fechaRetiro    = validarFecha(fechaRetiro);
+        this.horaRetiro     = validarHora(horaRetiro);
         this.estacionArribo = estacionArribo;
-        this.fechaArribo = getFechaValida(fechaArribo);
-        this.horaArribo = horaArribo;
+        this.fechaArribo    = validarFecha(fechaArribo);
+        this.horaArribo     = validarHora(horaArribo);
     }
 
     public String getGenero() {
@@ -33,7 +49,7 @@ public class Viaje implements Validadores {
     }
 
     public void setGenero(String genero) {
-        this.genero = getGeneroValido(genero);
+        this.genero = genero.strip().toUpperCase();
     }
 
     public int getEdad() {
@@ -41,7 +57,7 @@ public class Viaje implements Validadores {
     }
 
     public void setEdad(int edad) {
-        this.edad = edad;
+        this.edad = validarEdad(edad);
     }
 
     public int getBici() {
@@ -52,11 +68,11 @@ public class Viaje implements Validadores {
         this.bici = bici;
     }
 
-    public int getEstacionRetiro() {
+    public String getEstacionRetiro() {
         return estacionRetiro;
     }
 
-    public void setEstacionRetiro(int estacionRetiro) {
+    public void setEstacionRetiro(String estacionRetiro) {
         this.estacionRetiro = estacionRetiro;
     }
 
@@ -65,22 +81,22 @@ public class Viaje implements Validadores {
     }
 
     public void setFechaRetiro(String fechaRetiro) {
-        this.fechaRetiro = getFechaValida(fechaRetiro);
+        this.fechaRetiro = validarFecha(fechaRetiro);
     }
 
-    public String getHoraRetiro() {
+    public LocalTime getHoraRetiro() {
         return horaRetiro;
     }
 
     public void setHoraRetiro(String horaRetiro) {
-        this.horaRetiro = horaRetiro;
+        this.horaRetiro = validarHora(horaRetiro);
     }
 
-    public int getEstacionArribo() {
+    public String getEstacionArribo() {
         return estacionArribo;
     }
 
-    public void setEstacionArribo(int estacionArribo) {
+    public void setEstacionArribo(String estacionArribo) {
         this.estacionArribo = estacionArribo;
     }
 
@@ -89,15 +105,21 @@ public class Viaje implements Validadores {
     }
 
     public void setFechaArribo(String fechaArribo) {
-        this.fechaArribo = getFechaValida(fechaArribo);
+        this.fechaArribo = validarFecha(fechaArribo);
     }
 
-    public String getHoraArribo() {
+    public LocalTime getHoraArribo() {
         return horaArribo;
     }
 
     public void setHoraArribo(String horaArribo) {
-        this.horaArribo = horaArribo;
+        this.horaArribo = validarHora(horaArribo);
     }
 
+    @Override
+    public String toString() {
+        return "Viaje [genero=" + genero + ", edad=" + edad + ", bici=" + bici + ", estacionRetiro=" + estacionRetiro
+                + ", fechaRetiro=" + fechaRetiro + ", horaRetiro=" + horaRetiro + ", estacionArribo=" + estacionArribo
+                + ", fechaArribo=" + fechaArribo + ", horaArribo=" + horaArribo + "]";
+    }
 }

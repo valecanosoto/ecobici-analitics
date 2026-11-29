@@ -15,12 +15,11 @@ public class FiltroSexo extends Filtro implements Columnas, Validadores {
     /**
      * Constructor para crear un filtro de género.
      *
-     * @param columna Nombre de la columna por la que se va a filtrar.
      * @param genero  Género por el que se va a filtrar.
      */
-    public FiltroSexo(String columna, String genero) {
-        super(columna.strip());
-        this.genero = getGeneroValido(genero);
+    public FiltroSexo(String genero) {
+        super(colGenero);
+        this.genero = validarGenero(genero);
     }
 
     /**
@@ -33,10 +32,15 @@ public class FiltroSexo extends Filtro implements Columnas, Validadores {
     public boolean cumpleFiltro(Viaje viaje) {
 
         // Comparar el género del viaje con el filtro
-        if (viaje.getGenero().equals(genero)) {
-            return true;
-        } else {
-            return false;
-        }
+        return viaje.getGenero().equals(genero);
+    }
+
+    public String getGenero() {
+        return genero;
+    }
+
+    @Override
+    public String toString() {
+        return "FiltroSexo [columna=" + columna + ", genero=" + genero + "]";
     }
 }
