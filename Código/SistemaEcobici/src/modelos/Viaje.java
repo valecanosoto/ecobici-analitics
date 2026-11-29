@@ -1,26 +1,30 @@
 package modelos;
 
-public class Viaje {
+import java.time.LocalDate;
+
+import utilidades.Validadores;
+
+public class Viaje implements Validadores {
     private String genero;
     private int edad;
     private int bici;
     private int estacionRetiro;
-    private String fechaRetiro;
+    private LocalDate fechaRetiro;
     private String horaRetiro;
     private int estacionArribo;
-    private String fechaArribo;
+    private LocalDate fechaArribo;
     private String horaArribo;
 
     public Viaje(String genero, int edad, int bici, int estacionRetiro, String fechaRetiro, String horaRetiro,
             int estacionArribo, String fechaArribo, String horaArribo) {
-        this.genero = genero;
+        this.genero = getGeneroValido(genero);
         this.edad = edad;
         this.bici = bici;
         this.estacionRetiro = estacionRetiro;
-        this.fechaRetiro = fechaRetiro;
+        this.fechaRetiro = getFechaValida(fechaRetiro);
         this.horaRetiro = horaRetiro;
         this.estacionArribo = estacionArribo;
-        this.fechaArribo = fechaArribo;
+        this.fechaArribo = getFechaValida(fechaArribo);
         this.horaArribo = horaArribo;
     }
 
@@ -29,7 +33,7 @@ public class Viaje {
     }
 
     public void setGenero(String genero) {
-        this.genero = genero;
+        this.genero = getGeneroValido(genero);
     }
 
     public int getEdad() {
@@ -56,12 +60,12 @@ public class Viaje {
         this.estacionRetiro = estacionRetiro;
     }
 
-    public String getFechaRetiro() {
+    public LocalDate getFechaRetiro() {
         return fechaRetiro;
     }
 
     public void setFechaRetiro(String fechaRetiro) {
-        this.fechaRetiro = fechaRetiro;
+        this.fechaRetiro = getFechaValida(fechaRetiro);
     }
 
     public String getHoraRetiro() {
@@ -80,12 +84,12 @@ public class Viaje {
         this.estacionArribo = estacionArribo;
     }
 
-    public String getFechaArribo() {
+    public LocalDate getFechaArribo() {
         return fechaArribo;
     }
 
     public void setFechaArribo(String fechaArribo) {
-        this.fechaArribo = fechaArribo;
+        this.fechaArribo = getFechaValida(fechaArribo);
     }
 
     public String getHoraArribo() {

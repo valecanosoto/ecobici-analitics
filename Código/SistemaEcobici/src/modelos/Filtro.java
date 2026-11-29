@@ -2,7 +2,7 @@ package modelos;
 
 public abstract class Filtro {
 
-    public String columna;
+    protected final String columna;
 
     public Filtro(String columna) {
         this.columna = columna;
@@ -14,7 +14,4 @@ public abstract class Filtro {
         return columna;
     }
 
-    public void setColumna(String columna) {
-        this.columna = columna;
-    }
 }
