@@ -43,7 +43,7 @@ public class ManagerConcurrente implements Procesador {
         GestorTemporal temporal = new GestorTemporal();
         try {
             // 1) Dividir: una parte por procesador.
-            int procesadores = Runtime.getRuntime().availableProcessors();
+            int procesadores = numPartes;
             DivisorArchivo divisor = new DivisorArchivo();
             List<File> partes = divisor.dividir(consulta.getRuta().toFile(), procesadores,
                     temporal.getCarpeta());
