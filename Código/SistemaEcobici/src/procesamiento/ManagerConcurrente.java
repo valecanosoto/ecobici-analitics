@@ -13,16 +13,37 @@ import io.GestorTemporal;
 import io.LogErrores;
 import modelos.Consulta;
 
-/** Versión con hilos (Manager-Worker): una parte del CSV por procesador y un Worker por parte. */
-public class ManagerConcurrente {
 
+
+/** Versión con hilos (Manager-Worker): una parte del CSV por procesador y un Worker por parte. */
+public class ManagerConcurrente implements Procesador {
+
+    private final int numPartes;      // cuántos subarchivos e hilos usar
+    private long milis;               // tiempo total de la ultima ejecucion
+    private long milisDivision;       // de ese total, cuanto tomo dividir
+    private long filasLeidas;
+    private int hilos;
+
+    public ManagerConcurrente() {
+        this(Runtime.getRuntime().availableProcessors());
+    }
+
+    /** Para el benchmark: 1, 2, 4, ..., 2×CPU partes. */
+    public ManagerConcurrente(int numPartes) {
+        if (numPartes < 1) {
+            throw new IllegalArgumentException("Debe haber al menos 1 parte");
+        }
+        this.numPartes = numPartes;
+    }
+
+    @Override
     public void procesar(Consulta consulta, EscritorSincronizado salida, LogErrores log)
             throws IOException, InterruptedException {
         long inicio = System.currentTimeMillis();
         GestorTemporal temporal = new GestorTemporal();
         try {
             // 1) Dividir: una parte por procesador.
-            int procesadores = Runtime.getRuntime().availableProcessors();
+            int procesadores = numPartes;
             DivisorArchivo divisor = new DivisorArchivo();
             List<File> partes = divisor.dividir(consulta.getRuta().toFile(), procesadores,
                     temporal.getCarpeta());
@@ -61,8 +82,40 @@ public class ManagerConcurrente {
             System.out.println("Filas procesadas: " + filas);
             System.out.println("Tiempo con hilos: " + ms + " ms (dividir: " + (finDivision - inicio) + " ms)");
             System.out.println("Filas por segundo: " + filas * 1000.0 / ms);
+
+            // guardar resultados para App y Benchmark
+            this.milis = ms;
+            this.milisDivision = finDivision - inicio;
+            this.filasLeidas = filas;
+            this.hilos = partes.size();
         } finally {
             temporal.borrar();
         }
     }
+
+    //getters del contrato Procesador
+    @Override
+    public long getMilis() {
+        return milis;
+    }
+
+    public long getMilisDivision() {
+        return milisDivision;
+    }
+
+    @Override
+    public long getFilasLeidas() {
+        return filasLeidas;
+    }
+
+    @Override
+    public int getHilos() {
+        return hilos;
+    }
+
+    @Override
+    public String nombre() {
+        return "Hilos (" + numPartes + " partes)";
+    }
 }
+
