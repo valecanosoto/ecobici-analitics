@@ -35,3 +35,7 @@ nbproject/
 # Sistema operativo
 .DS_Store
 Thumbs.db
+
+
+# Contexto local para chats (no se sube)
+ESTADO_PROYECTO.md
