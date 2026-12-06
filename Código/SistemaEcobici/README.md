@@ -1,11 +1,11 @@
-# Sistema Ecobici: análisis de viajes con hilos
+# Análisis exploratorio de los viajes del sistema de bicicletas compartidas Ecobici (CDMX)
 
 Programa en Java que lee un CSV de viajes de Ecobici CDMX (https://ecobici.cdmx.gob.mx/datos-abiertos/), conserva solo los viajes que cumplen los filtros elegidos y escribe el resultado en un CSV nuevo. Las filas que no se pueden procesar se registran en un log de errores. Se puede ejecutar de forma **secuencial** o **concurrente** y comparar el rendimiento de ambas versiones.
 ---
 
 ## 1. Requisitos
 
-JDK 25
+JDK 25 (con una versión anterior el proyecto no compila).
 
 Para revisar la versión instalada:
 
@@ -20,7 +20,7 @@ Ambos deben indicar `25`.
 
 ### Archivo de datos
 
-El usuario debe contar con el archivo CSV de viajes y colocarlo en la carpeta `Datos/` dentro del proyecto ya que no se incluye en el proyecto debido a su peso.
+El usuario debe contar con el archivo CSV de viajes y colocarlo en la carpeta `Datos/` dentro del proyecto ya que no se incluye en el proyecto debido a su peso. También puede descargarse [aquí](https://drive.google.com/file/d/1wWr96ZxhHzs3AX2GDvMuort47BWkQbSC/view?usp=sharing).
 
 
 `Datos/muestra.csv` es la ruta que el programa usa por defecto. Para usar otro archivo, cámbiala desde el menú (opción 4) al ejecutar.
@@ -65,7 +65,7 @@ Código/SistemaEcobici/
     ├── io/                    ← DivisorArchivo, GestorTemporal, EscritorSincronizado, LogErrores
     ├── procesamiento/         ← Procesador, ProcesadorSecuencial,
     │                            ManagerConcurrente, Worker
-    └── metricas/              ← Metricas, Benchmark (experimento)
+    └── metricas/              ← Metricas, Benchmark (experimento), Estadisticas
 ```
 
 ---
@@ -119,7 +119,7 @@ El programa tiene dos pasos:
 
 - Se pueden agregar varios filtros. Un viaje se conserva solo si cumple todos (se combinan con Y lógico).
 - Sin filtros, se conservan todos los viajes válidos.
-- Los rangos de fecha y edad (incluyen los extremos del intervalo).
+- Los rangos de fecha y edad incluyen los extremos del intervalo.
 
 **Paso 2: modo de procesamiento** (aparece al elegir la opción 7)
 
@@ -132,17 +132,30 @@ El programa tiene dos pasos:
 
 ## 5. Archivos de salida
 
-Todos los archivos se crean **en la misma carpeta que el CSV de entrada**. Con la ruta por defecto, eso es `Código/SistemaEcobici/Datos/`. Al terminar, el programa muestra la ruta completa:
+Todos los archivos se crean en una **subcarpeta nueva** llamada `Resultados_AAAAMMDD_HHmmss` (la marca es la fecha y hora de la ejecución), ubicada junto al CSV de entrada. Con la ruta por defecto, esa subcarpeta se crea dentro de `Código/SistemaEcobici/Datos/`. Al terminar, el programa muestra la ruta completa:
 
 ```
-Resultados en C:\...\SistemaEcobici\Datos\salida.csv y C:\...\SistemaEcobici\Datos\errores.log
+Resultados en C:\...\Datos\Resultados_20261206_153000\salida.csv y C:\...\Datos\Resultados_20261206_153000\errores.log
+Resumen estadístico en C:\...\Datos\Resultados_20261206_153000\resumen_estadistico.csv
 ```
 
 | Opción | Archivos generados |
 |---|---|
-| 1. Secuencial / 2. Con hilos | `salida.csv`, `errores.log` |
-| 3. Ambos y comparar | `salida_secuencial.csv`, `errores_secuencial.log`, `salida_hilos.csv`, `errores_hilos.log` |
+| 1. Secuencial / 2. Con hilos | `salida.csv`, `errores.log`, `resumen_estadistico.csv` |
+| 3. Ambos y comparar | `salida_secuencial.csv`, `errores_secuencial.log`, `resumen_estadistico_secuencial.csv`, `salida_hilos.csv`, `errores_hilos.log`, `resumen_estadistico_hilos.csv` |
 | 4. Experimento | `rendimiento.csv`, `benchmark_salida.csv` y `benchmark_errores.log` |
 
-Cada ejecución **sobrescribe** los archivos del mismo nombre.
+Cada ejecución genera su propia carpeta, por lo que no se sobrescriben los resultados anteriores.
 
+### Resumen estadístico
+
+`resumen_estadistico.csv` resume los viajes que cumplieron los filtros, con una fila por dato en el formato `categoria,clave,valor`: total de viajes, porcentaje por género (`H` corresponde a `M` en el CSV original, `M` a `F` y `Otros` al resto), duración promedio, retiros por hora del día y retiros y arribos por estación (de mayor a menor). Ejemplo:
+
+```csv
+categoria,clave,valor
+general,total_viajes,4
+genero,porcentaje_H,50.00
+duracion,promedio_minutos,20.15
+retiros_por_hora,07,1
+retiros_por_estacion,027,1
+```
