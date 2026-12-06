@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document>
+<name>Ecobici CDMX 2026 (ene-nov): 10 estaciones con más retiros y 10 con más arribos</name>
+<Style id="ambas"><IconStyle><color>ff8e2d7b</color><Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style>
+<Style id="retiro"><IconStyle><color>ffc06515</color><Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style>
+<Style id="arribo"><IconStyle><color>ff0051e6</color><Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style>
+<Placemark><name>271-272 Jesús García - Carlos J. Meneses</name><description>Retiro: #1 (112,465 viajes) | Arribo: #1 (189,168 viajes)</description><styleUrl>#ambas</styleUrl><Point><coordinates>-99.152465,19.443684,0</coordinates></Point></Placemark>
+<Placemark><name>548 Dr. Mariano Azuela - José Antonio Alzate</name><description>Retiro: #2 (100,980 viajes) | Arribo: #2 (108,919 viajes)</description><styleUrl>#ambas</styleUrl><Point><coordinates>-99.154311,19.447029,0</coordinates></Point></Placemark>
+<Placemark><name>027 Reforma - Havre</name><description>Retiro: #3 (95,172 viajes) | Arribo: #3 (97,130 viajes)</description><styleUrl>#ambas</styleUrl><Point><coordinates>-99.162703,19.42916,0</coordinates></Point></Placemark>
+<Placemark><name>208 Hesíodo - Lamartine</name><description>Retiro: #4 (92,483 viajes) | Arribo: #7 (79,001 viajes)</description><styleUrl>#ambas</styleUrl><Point><coordinates>-99.189835,19.434182,0</coordinates></Point></Placemark>
+<Placemark><name>064 Sonora - Ámsterdam</name><description>Retiro: #5 (86,689 viajes) | Arribo: #4 (92,557 viajes)</description><styleUrl>#ambas</styleUrl><Point><coordinates>-99.166925,19.412967,0</coordinates></Point></Placemark>
+<Placemark><name>038 Cozumel - Puebla</name><description>Retiro: #6 (81,430 viajes) | Arribo: #6 (79,271 viajes)</description><styleUrl>#ambas</styleUrl><Point><coordinates>-99.17145,19.420862,0</coordinates></Point></Placemark>
+<Placemark><name>555 Ribera de San Cosme - Insurgentes Centro</name><description>Retiro: #7 (79,963 viajes) | Arribo: #10 (77,480 viajes)</description><styleUrl>#ambas</styleUrl><Point><coordinates>-99.156168,19.44022,0</coordinates></Point></Placemark>
+<Placemark><name>237-238 Andrés Bello - George Eliot</name><description>Retiro: #8 (76,714 viajes)</description><styleUrl>#retiro</styleUrl><Point><coordinates>-99.193986,19.426744,0</coordinates></Point></Placemark>
+<Placemark><name>194 Circuito Mahatma Gandhi - Reforma</name><description>Retiro: #9 (74,964 viajes)</description><styleUrl>#retiro</styleUrl><Point><coordinates>-99.180334,19.424282,0</coordinates></Point></Placemark>
+<Placemark><name>014 Reforma - Río de Plata</name><description>Retiro: #10 (73,650 viajes) | Arribo: #5 (90,114 viajes)</description><styleUrl>#ambas</styleUrl><Point><coordinates>-99.173247,19.42454,0</coordinates></Point></Placemark>
+<Placemark><name>043 Revillagigedo - Juárez</name><description>Arribo: #8 (78,220 viajes)</description><styleUrl>#arribo</styleUrl><Point><coordinates>-99.146076,19.435137,0</coordinates></Point></Placemark>
+<Placemark><name>266-267 Jesús García - Carlos J. Meneses</name><description>Arribo: #9 (78,161 viajes)</description><styleUrl>#arribo</styleUrl><Point><coordinates>-99.152187,19.444031,0</coordinates></Point></Placemark>
+</Document></kml>
