@@ -22,8 +22,7 @@ public class Estadisticas {
     private long total;
     private long hombres;
     private long mujeres;
-    private long otros;           // genero "O"
-    private long sinDato;         // cualquier otro valor: "?", vacio, etc.
+    private long otros;            // cualquier genero distinto de M y F
     private long conDuracion;     // viajes usados en el promedio
     private long duracionNegativa; // arribo anterior al retiro, no se promedian
     private long sumaSegundos;
@@ -37,8 +36,7 @@ public class Estadisticas {
         switch (viaje.getGenero()) {
             case "M" -> hombres++;
             case "F" -> mujeres++;
-            case "O" -> otros++;
-            default -> sinDato++;
+            default -> otros++;
         }
         long segundos = Duration.between(
                 LocalDateTime.of(viaje.getFechaRetiro(), viaje.getHoraRetiro()),
@@ -60,7 +58,6 @@ public class Estadisticas {
         hombres += otra.hombres;
         mujeres += otra.mujeres;
         otros += otra.otros;
-        sinDato += otra.sinDato;
         conDuracion += otra.conDuracion;
         duracionNegativa += otra.duracionNegativa;
         sumaSegundos += otra.sumaSegundos;
@@ -82,8 +79,6 @@ public class Estadisticas {
             fila(w, "genero", "porcentaje_M", porcentaje(mujeres));
             fila(w, "genero", "total_viajes_Otros", otros);
             fila(w, "genero", "porcentaje_Otros", porcentaje(otros));
-            fila(w, "genero", "total_viajes_SinDato", sinDato);
-            fila(w, "genero", "porcentaje_SinDato", porcentaje(sinDato));
             double minutos = conDuracion == 0 ? 0 : sumaSegundos / 60.0 / conDuracion;
             fila(w, "duracion", "promedio_minutos", String.format(Locale.ROOT, "%.2f", minutos));
             fila(w, "duracion", "viajes_con_duracion_negativa", duracionNegativa);
