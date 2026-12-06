@@ -2,6 +2,7 @@ package modelos;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
 import utilidades.Validadores;
 
@@ -42,6 +43,22 @@ public class Viaje implements Validadores {
         this.estacionArribo = estacionArribo;
         this.fechaArribo    = validarFecha(fechaArribo);
         this.horaArribo     = validarHora(horaArribo);
+    }
+
+    /**
+     * Indica si el viaje cumple todos los filtros (Y lógico).
+     * Con la lista vacía devuelve true.
+     * 
+     * @param filtros Lista de filtros a aplicar.
+     * @return true si el viaje cumple todos los filtros, false en caso contrario.
+     */
+    public boolean cumpleFiltros(List<Filtro> filtros) {
+        for (Filtro filtro : filtros) {
+            if (!filtro.cumpleFiltro(this)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public String getGenero() {

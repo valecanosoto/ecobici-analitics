@@ -2,6 +2,9 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Scanner;
+import java.nio.file.Files;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 import interfaz.Menu;
 import io.EscritorSincronizado;
@@ -19,7 +22,8 @@ public class App {
     private static final Path RUTA_POR_DEFECTO = Path.of("Datos", "muestra.csv");
 
     public static void main(String[] args) {
-        Scanner entrada = new Scanner(System.in);
+        Scanner entrada = new Scanner(System.in,
+        System.getProperty("stdin.encoding", System.getProperty("native.encoding")));
         Consulta consulta = new Menu(entrada, RUTA_POR_DEFECTO).ejecutar();
 
         if (consulta == null) {
@@ -30,8 +34,13 @@ public class App {
         entrada.close();
 
         // toAbsolutePath() se usa para que getParent() nunca sea null
-        Path carpeta = consulta.getRuta().toAbsolutePath().getParent();
+        Path carpetaCsv = consulta.getRuta().toAbsolutePath().getParent();
+        String marca = LocalDateTime.now()
+                .format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
+        Path carpeta = carpetaCsv.resolve("Resultados_" + marca);
+
         try {
+            Files.createDirectories(carpeta);
             switch (modo) {
                 case 1 -> correr(new ProcesadorSecuencial(), consulta, carpeta, "salida.csv", "errores.log");
                 case 2 -> correr(new ManagerConcurrente(), consulta, carpeta, "salida.csv", "errores.log");
@@ -81,6 +90,10 @@ public class App {
             log.cerrar();
         }
         System.out.println("Resultados en " + archivoSalida + " y " + archivoLog);
+
+        Path resumen = carpeta.resolve(nombreSalida.replace("salida", "resumen_estadistico"));
+        p.getEstadisticas().escribirCsv(resumen);
+        System.out.println("Resumen estadístico en " + resumen);
     }
 
     /** Secuencial vs hilos con salidas separadas y metricas de comparacion */

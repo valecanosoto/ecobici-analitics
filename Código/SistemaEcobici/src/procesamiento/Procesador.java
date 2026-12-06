@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import io.EscritorSincronizado;
 import io.LogErrores;
+import metricas.Estadisticas;
 import modelos.Consulta;
 
 /**
@@ -22,6 +23,9 @@ public interface Procesador {
 
     /** Hilos que trabajaron en paralelo (1 en secuencial). Se usa para calculo de eficiencia */
     int getHilos();
+
+    /** Estadisticas de la ultima ejecucion */
+    Estadisticas getEstadisticas();
 
     /** Nombre */
     String nombre();

@@ -11,6 +11,7 @@ import io.DivisorArchivo;
 import io.EscritorSincronizado;
 import io.GestorTemporal;
 import io.LogErrores;
+import metricas.Estadisticas;
 import modelos.Consulta;
 
 
@@ -23,6 +24,7 @@ public class ManagerConcurrente implements Procesador {
     private long milisDivision;       // de ese total, cuanto tomo dividir
     private long filasLeidas;
     private int hilos;
+    private Estadisticas estadisticas;
 
     public ManagerConcurrente() {
         this(Runtime.getRuntime().availableProcessors());
@@ -70,11 +72,13 @@ public class ManagerConcurrente implements Procesador {
 
             // 4) Revisar errores y sumar filas.
             long filas = 0;
+            Estadisticas globales = new Estadisticas();
             for (Worker worker : workers) {
                 if (worker.getError() != null) {
                     throw new IOException("Un Worker no pudo terminar: " + worker.getError().getMessage());
                 }
                 filas += worker.getLeidas();
+                globales.combinar(worker.getEstadisticas());   // los hilos ya terminaron
             }
 
             long ms = fin - inicio;
@@ -88,6 +92,7 @@ public class ManagerConcurrente implements Procesador {
             this.milisDivision = finDivision - inicio;
             this.filasLeidas = filas;
             this.hilos = partes.size();
+            this.estadisticas = globales;
         } finally {
             temporal.borrar();
         }
@@ -106,6 +111,11 @@ public class ManagerConcurrente implements Procesador {
     @Override
     public long getFilasLeidas() {
         return filasLeidas;
+    }
+
+    @Override
+    public Estadisticas getEstadisticas() {
+        return estadisticas;
     }
 
     @Override

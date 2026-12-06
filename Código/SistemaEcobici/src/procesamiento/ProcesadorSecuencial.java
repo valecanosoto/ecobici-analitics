@@ -7,6 +7,7 @@ import java.io.IOException;
 
 import io.EscritorSincronizado;
 import io.LogErrores;
+import metricas.Estadisticas;
 import modelos.Consulta;
 
 /**
@@ -16,6 +17,7 @@ public class ProcesadorSecuencial implements Procesador {
 
     private long milis;
     private long filasLeidas;
+    private Estadisticas estadisticas;
 
     @Override
     public void procesar(Consulta consulta, EscritorSincronizado salida, LogErrores log)
@@ -43,6 +45,7 @@ public class ProcesadorSecuencial implements Procesador {
         }
         milis = System.currentTimeMillis() - inicio;
         filasLeidas = unico.getLeidas();
+        estadisticas = unico.getEstadisticas();
 
         System.out.println("Filas procesadas: " + filasLeidas);
         System.out.println("Tiempo secuencial: " + milis + " ms");
@@ -56,6 +59,11 @@ public class ProcesadorSecuencial implements Procesador {
     @Override
     public long getFilasLeidas() {
         return filasLeidas;
+    }
+
+    @Override
+    public Estadisticas getEstadisticas() {
+        return estadisticas;
     }
 
     @Override

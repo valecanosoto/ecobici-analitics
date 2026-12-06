@@ -7,6 +7,7 @@ import java.util.List;
 
 import io.EscritorSincronizado;
 import io.LogErrores;
+import metricas.Estadisticas;
 import modelos.Columnas;
 import modelos.Filtro;
 import modelos.Viaje;
@@ -25,6 +26,7 @@ public class Worker implements Runnable {
     private int pGenero, pEdad, pBici, pEstacionRetiro, pFechaRetiro, pHoraRetiro;
     private int pEstacionArribo, pFechaArribo, pHoraArribo;
 
+    private final Estadisticas estadisticas = new Estadisticas();   // propias de este Worker
     private long leidas;
     private Exception error;
 
@@ -48,8 +50,9 @@ public class Worker implements Runnable {
                 leidas++;
                 try {
                     Viaje viaje = crearViaje(linea);
-                    if (cumpleFiltros(viaje)) {
+                    if (viaje.cumpleFiltros(filtros)) {
                         salida.escribir(linea);
+                        estadisticas.agregar(viaje);
                     }
                 } catch (IllegalArgumentException e) {   // también atrapa NumberFormatException
                     log.registrar(fila, linea, e);
@@ -102,13 +105,8 @@ public class Worker implements Runnable {
                 campos[pHoraArribo]);
     }
 
-    private boolean cumpleFiltros(Viaje viaje) {
-        for (Filtro filtro : filtros) {
-            if (!filtro.cumpleFiltro(viaje)) {
-                return false;
-            }
-        }
-        return true;
+    public Estadisticas getEstadisticas() {
+        return estadisticas;
     }
 
     public long getLeidas() {
