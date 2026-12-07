@@ -1,0 +1,7 @@
+El conjunto de datos puede descargarse aquí:
+
+https://drive.google.com/file/d/1wWr96ZxhHzs3AX2GDvMuort47BWkQbSC/view?usp=sharing
+
+Si se opta por esta opción, el archivo se deberá descomprimir y colocarlo en la carpeta Datos/ dentro del proyecto.
+
+Datos/muestra.csv es la ruta que el programa usa por defecto. Para usar otro archivo ubicado en esa misma ruta o en una distinta, puede modificarse desde el menú (opción 4) al ejecutar.
